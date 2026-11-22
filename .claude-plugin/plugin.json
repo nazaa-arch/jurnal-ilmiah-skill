@@ -1,0 +1,8 @@
+{
+  "name": "jurnal-ilmiah",
+  "version": "1.0.0",
+  "description": "Skill penulisan jurnal ilmiah Bahasa Indonesia & English (IMRaD, abstrak bilingual, EYD V, academic English, APA/IEEE, SINTA/Scopus, response to reviewers).",
+  "author": { "name": "nazaa-arch" },
+  "license": "MIT",
+  "keywords": ["academic-writing", "journal", "jurnal", "indonesian", "skill"]
+}

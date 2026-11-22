@@ -1,0 +1,11 @@
+{
+  "name": "jurnal-ilmiah-skill",
+  "owner": { "name": "nazaa-arch" },
+  "plugins": [
+    {
+      "name": "jurnal-ilmiah",
+      "source": "./",
+      "description": "Skill penulisan jurnal ilmiah Bahasa Indonesia & English."
+    }
+  ]
+}
