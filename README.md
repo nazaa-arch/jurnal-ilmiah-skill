@@ -1,50 +1,117 @@
-# jurnal-ilmiah — Claude Skill untuk Penulisan Jurnal Ilmiah (ID & EN)
+# jurnal-ilmiah-skill — Agent Skill Portabel untuk Penulisan Jurnal Ilmiah (ID & EN)
 
-Skill [Claude](https://claude.com) untuk menulis, merevisi, dan menerjemahkan artikel jurnal ilmiah dalam **Bahasa Indonesia** dan **English**.
+Skill **lintas-agent** (*Agent Skills* standar generik) untuk menulis, merevisi, menerjemahkan, dan **memverifikasi secara otomatis** artikel jurnal ilmiah dalam **Bahasa Indonesia** dan **English**.
 
-*A Claude skill for writing, revising, and translating scientific journal articles in Indonesian and English.*
+*A portable, modular, and verification-backed Agent Skill for writing, revising, and checking scientific journal articles in Indonesian and English.*
 
-## Fitur
+## Apa yang Baru di `v2.0.0`
 
-- Struktur **IMRaD** lengkap: judul, abstrak bilingual, kata kunci, pendahuluan (research gap & novelty), metode, hasil, pembahasan, kesimpulan
-- Gaya baku **EYD V / KBBI** dan **academic English** (tense, hedging, kesalahan umum penulis Indonesia)
-- **Phrasebank** dua bahasa
-- Sitasi **APA 7, IEEE, Harvard, Vancouver** + verifikasi DOI via Crossref
-- Panduan target jurnal **SINTA/Garuda** dan **Scopus/WoS**, deteksi jurnal predator
-- Template **response to reviewers**, checklist sebelum submit, konversi skripsi → artikel
-- Aturan integritas: tidak mengarang referensi, DOI, maupun hasil
+- **Portabel lintas-agent:** frontmatter YAML `SKILL.md` kini strictly generik (`name` & `description` saja), sehingga jalan di Claude Code, Claude.ai/Desktop, Codex, Cursor, Gemini CLI, GitHub Copilot, dan OpenCode.
+- **Modular (hemat token konteks):** `SKILL.md` induk ringkas (~100 baris) selalu dimuat; 9 file rujukan di `references/` dan 2 contoh di `examples/` hanya dimuat saat relevan.
+- **Verifikasi otomatis *zero-dependency* (Python 3.7+):**
+  - `check_reference_consistency.py` — cocokkan sitasi dalam teks ↔ daftar pustaka dua arah (`APA`, `IEEE`, `BibTeX`/`.tex`/`.bib`).
+  - `check_doi.py` — validasi sintaks & resolve DOI via **Crossref REST API** (`urllib` bawaan) + deteksi `METADATA_MISMATCH` (tahun/penulis tidak cocok) + mode `--offline`.
+  - `predatory_check.py` — cek indikator kasar jurnal predator & validasi checksum **ISSN ISO 3297** (+ cek opsional `--online` ke DOAJ API).
+  - `word_count.py` — hitung kata per bagian **IMRaD** (ID & EN, mendukung `Hasil dan Pembahasan`) lintas `.md`, `.txt`, `.tex`, dan `.docx`.
+  - `pre_submit_gate.py` — runner 5 gerbang ***fail-fast*** untuk mode `/jurnal-ilmiah periksa-submit`.
+- **Mode *gate* `periksa-submit`:** berhenti seketika pada temuan `FATAL` pertama (scope → struktur/placeholder/blind-review → konsistensi sitasi → DOI → kata & gaya) agar tidak membuang waktu memoles naskah yang gugur sejak awal.
+- **Template etika & AI (`references/deklarasi-etika-ai.md`):** deklarasi penggunaan AI (COPE/Elsevier/SINTA), CRediT, *ethical clearance*, konflik kepentingan, pendanaan, dan ketersediaan data/kode.
 
-## Instalasi
+## Struktur Repositori
 
-### Claude Code (sebagai plugin)
-
+```text
+jurnal-ilmiah-skill/
+├── .claude-plugin/
+│   ├── plugin.json                    # v2.0.0 (metadata khusus Claude Code)
+│   └── marketplace.json
+├── .github/workflows/ci.yml           # CI unittest (Python 3.9, 3.11, 3.13)
+├── skills/
+│   └── jurnal-ilmiah/
+│       ├── SKILL.md                   # Induk ringkas (frontmatter generik)
+│       ├── references/                # 9 panduan modular (dimuat sesuai kebutuhan)
+│       │   ├── gaya-bahasa-id.md
+│       │   ├── academic-english.md
+│       │   ├── phrasebank.md
+│       │   ├── sitasi.md
+│       │   ├── target-jurnal-predator.md
+│       │   ├── response-reviewer.md
+│       │   ├── skripsi-ke-artikel.md
+│       │   ├── checklist-submit.md
+│       │   └── deklarasi-etika-ai.md
+│       ├── scripts/                   # 6 script Python 3.7+ zero-dependency
+│       │   ├── _text_io.py
+│       │   ├── check_doi.py
+│       │   ├── check_reference_consistency.py
+│       │   ├── predatory_check.py
+│       │   ├── word_count.py
+│       │   └── pre_submit_gate.py
+│       └── examples/
+│           ├── abstrak-sebelum-sesudah.md
+│           └── sampel-naskah-uji.md
+├── tests/                             # Unit tests (stdlib unittest)
+├── README.md
+├── CHANGELOG.md
+└── LICENSE
 ```
-/plugin marketplace add nazaa-arch/jurnal-ilmiah-skill
-/plugin install jurnal-ilmiah@jurnal-ilmiah-skill
+
+## Instalasi Lintas-Agent
+
+| Agent / Platform | Perintah / Lokasi Instalasi |
+| --- | --- |
+| **Claude Code (plugin)** | `/plugin marketplace add nazaa-arch/jurnal-ilmiah-skill` → `/plugin install jurnal-ilmiah@jurnal-ilmiah-skill` |
+| **Claude Code (manual)** | Salin seluruh folder `skills/jurnal-ilmiah/` ke `~/.claude/skills/jurnal-ilmiah` |
+| **Claude.ai / Claude Desktop** | Zip folder `skills/jurnal-ilmiah/`, unggah di **Settings → Capabilities → Skills** |
+| **Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode** | `npx skills add nazaa-arch/jurnal-ilmiah-skill -a codex cursor gemini-cli github-copilot opencode -y` |
+| **Folder bersama lintas-agent** | Salin seluruh folder `skills/jurnal-ilmiah/` ke `~/.agents/skills/jurnal-ilmiah` |
+
+## Mode Pemakaian & Script Verifikasi
+
+### Mode bebas (`/jurnal-ilmiah`)
+- *"Buatkan outline artikel jurnal SINTA 3 tentang klasifikasi citra dengan CNN"*
+- *"Terjemahkan abstrak ini ke academic English dan pastikan angkanya setara"*
+- *"Bantu balas komentar reviewer major revision ini dalam bentuk tabel"*
+- *"Konversi bab III–V skripsi ini menjadi draf IMRaD 10 halaman"*
+
+### Mode pra-submit *fail-fast* (`/jurnal-ilmiah periksa-submit`)
+```bash
+# Menjalankan 5 gerbang berurutan dan berhenti di temuan FATAL pertama
+python skills/jurnal-ilmiah/scripts/pre_submit_gate.py naskah.md \
+  --scope-keywords "cnn,citra,medis" \
+  --require-bilingual \
+  --blind-review
 ```
 
-### Claude Code (manual)
+### Script individual (Python 3.7+, mendukung `.md`, `.txt`, `.tex`, `.bib`, `.docx`)
+```bash
+# 1. Konsistensi sitasi <-> daftar pustaka (auto | apa | ieee | bibtex)
+python skills/jurnal-ilmiah/scripts/check_reference_consistency.py naskah.md --style auto
 
-Salin folder `skills/jurnal-ilmiah` ke `~/.claude/skills/`:
+# 2. Verifikasi DOI via Crossref API (tambahkan --offline jika tanpa internet)
+python skills/jurnal-ilmiah/scripts/check_doi.py naskah.md --json
+python skills/jurnal-ilmiah/scripts/check_doi.py --doi 10.1038/s41586-021-03819-2
+
+# 3. Cek indikator kasar jurnal predator & checksum ISSN (non-definitif)
+python skills/jurnal-ilmiah/scripts/predatory_check.py \
+  --name "Nama Jurnal" --issn 1234-5678 --apc-usd 1500 --review-days 3
+
+# 4. Hitung kata per bagian IMRaD vs batas jurnal
+python skills/jurnal-ilmiah/scripts/word_count.py naskah.md --min-words 3000 --max-words 6000
+```
+
+> **Catatan akses internet:** `check_doi.py` (dan opsi `--online` pada `predatory_check.py`) memerlukan koneksi ke Crossref / DOAJ API. Tanpa internet, gunakan `--offline` (hanya validasi sintaks DOI) — script tetap berjalan tanpa *crash* dan menampilkan peringatan yang jelas.
+
+## Migrasi dari `v1.0.0`
+
+- **Pengguna plugin Claude Code (`/plugin install`):** manifest `.claude-plugin/` tetap dipertahankan — jalankan pembaruan plugin seperti biasa.
+- **Pengguna instalasi manual (`~/.claude/skills/` atau ZIP Claude.ai):** hapus salinan lama yang hanya berisi satu file `SKILL.md`, lalu salin/zip **seluruh folder `skills/jurnal-ilmiah/`** (termasuk subfolder `references/`, `scripts/`, dan `examples/`) agar tautan rujukan dan script verifikasi ikut tersedia.
+
+## Pengujian Lokal
 
 ```bash
-git clone https://github.com/nazaa-arch/jurnal-ilmiah-skill.git
-cp -r jurnal-ilmiah-skill/skills/jurnal-ilmiah ~/.claude/skills/
+python -m unittest discover -s tests -v
 ```
 
-### Claude.ai / Claude Desktop
-
-Zip folder `skills/jurnal-ilmiah`, lalu unggah di **Settings → Capabilities → Skills**.
-
-## Pemakaian
-
-Panggil `/jurnal-ilmiah` atau cukup minta, misalnya:
-
-- "Buatkan outline artikel jurnal SINTA 3 tentang klasifikasi citra dengan CNN"
-- "Terjemahkan abstrak ini ke English yang akademis"
-- "Bantu balas komentar reviewer ini"
-
-> Selalu ikuti gaya selingkung jurnal tujuan. Angka pedoman (batas similarity, jumlah referensi, panjang abstrak) bersifat umum.
+> Selalu ikuti template dan gaya selingkung jurnal tujuan. Seluruh angka pedoman (batas similarity, jumlah referensi, panjang abstrak, proporsi IMRaD) bersifat **indikasi umum**.
 
 ## Lisensi
 

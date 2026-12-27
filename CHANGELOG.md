@@ -5,6 +5,29 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) dan
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-28
+
+### Breaking Changes
+- **Restrukturisasi modular (`SKILL.md` → induk ringkas + `references/` + `scripts/` + `examples/`):** pengguna yang menginstal secara manual di `~/.claude/skills/jurnal-ilmiah` atau melalui ZIP di Claude.ai/Desktop **wajib menyalin/meng-zip ulang seluruh folder `skills/jurnal-ilmiah/`** (bukan hanya file `SKILL.md` tunggal seperti di `v1.0.0`). Pengguna plugin marketplace Claude Code (`.claude-plugin/`) tetap kompatibel tanpa instalasi ulang dari nol.
+
+### Ditambahkan
+- **Portabilitas lintas-agent:** frontmatter YAML `SKILL.md` kini hanya memuat field generik Agent Skills (`name` dan `description`), lengkap dengan tabel instalasi untuk Claude Code, Claude.ai/Desktop, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode (`npx skills add`), dan `~/.agents/skills/`.
+- **9 file rujukan modular (`skills/jurnal-ilmiah/references/`):** `gaya-bahasa-id.md`, `academic-english.md`, `phrasebank.md`, `sitasi.md`, `target-jurnal-predator.md`, `response-reviewer.md`, `skripsi-ke-artikel.md`, `checklist-submit.md`, dan **`deklarasi-etika-ai.md`** (template bilingual AI disclosure, CRediT, *ethical clearance*, konflik kepentingan, pendanaan, dan ketersediaan data/kode).
+- **6 script verifikasi *zero-dependency* Python 3.7+ (`skills/jurnal-ilmiah/scripts/`):**
+  - `_text_io.py`: pembaca bersama untuk `.md`, `.txt`, `.tex`, `.bib`, dan `.docx` (via `zipfile` + `ElementTree`).
+  - `check_reference_consistency.py`: pemeriksaan sitasi dalam teks ↔ daftar pustaka dua arah (`APA`, `IEEE`, `BibTeX`/`.tex`/`.bib`), duplikat, serta statistik kemutakhiran/DOI.
+  - `check_doi.py`: validasi sintaks & resolve metadata DOI via Crossref API (`urllib` bawaan), cross-check tahun/penulis pertama (`METADATA_MISMATCH`), mode `--offline`, dan penanganan *graceful* saat offline.
+  - `predatory_check.py`: validasi checksum ISSN ISO 3297 Mod-11, deteksi indikator kasar jurnal predator (non-definitif), dan cek opsional `--online` ke DOAJ API.
+  - `word_count.py`: hitung kata per bagian IMRaD (ID & EN, termasuk `Hasil dan Pembahasan`) dan cek batas kata jurnal.
+  - `pre_submit_gate.py`: runner 5 gerbang ***fail-fast*** untuk mode `/jurnal-ilmiah periksa-submit` (berhenti di `FATAL` pertama dan menandai gerbang berikutnya `SKIPPED`).
+- **2 contoh (`skills/jurnal-ilmiah/examples/`):** `abstrak-sebelum-sesudah.md` dan `sampel-naskah-uji.md`.
+- **Unit tests (`tests/`) & GitHub Actions CI (`.github/workflows/ci.yml`)** untuk Python 3.9, 3.11, dan 3.13.
+
+### Diubah
+- Memperbarui `SKILL.md` induk dengan alur kerja 5 langkah ringkas, aturan integritas §0 yang diperkuat, mode operasi `/jurnal-ilmiah` vs `/jurnal-ilmiah periksa-submit`, dan tabel rute rujukan.
+- Menaikkan versi `.claude-plugin/plugin.json` ke `2.0.0` dan memperbarui deskripsi `.claude-plugin/marketplace.json`.
+- Memperbarui `README.md` dengan panduan instalasi lintas-agent dan bagian **Migrasi dari `v1.0.0`**.
+
 ## [1.0.0] - 2026-11-22
 
 ### Ditambahkan
@@ -19,5 +42,6 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) dan
 - Template response to reviewers, checklist sebelum submit, konversi skripsi → artikel.
 - Manifest plugin Claude Code (`.claude-plugin/`).
 
-[Unreleased]: https://github.com/nazaa-arch/jurnal-ilmiah-skill/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/nazaa-arch/jurnal-ilmiah-skill/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/nazaa-arch/jurnal-ilmiah-skill/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/nazaa-arch/jurnal-ilmiah-skill/releases/tag/v1.0.0

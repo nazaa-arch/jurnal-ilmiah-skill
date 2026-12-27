@@ -5,7 +5,7 @@
     {
       "name": "jurnal-ilmiah",
       "source": "./",
-      "description": "Skill penulisan jurnal ilmiah Bahasa Indonesia & English."
+      "description": "Skill portabel & modular penulisan jurnal ilmiah Bahasa Indonesia & English dengan verifikasi otomatis DOI/sitasi/predator dan mode gate periksa-submit."
     }
   ]
 }

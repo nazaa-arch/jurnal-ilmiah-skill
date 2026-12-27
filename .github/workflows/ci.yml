@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.13"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run unit tests (zero-dependency stdlib)
+        run: python -m unittest discover -s tests -v
+
+      - name: Smoke-test CLI scripts on sample manuscript
+        run: |
+          python skills/jurnal-ilmiah/scripts/check_reference_consistency.py skills/jurnal-ilmiah/examples/sampel-naskah-uji.md --style auto
+          python skills/jurnal-ilmiah/scripts/word_count.py skills/jurnal-ilmiah/examples/sampel-naskah-uji.md
+          python skills/jurnal-ilmiah/scripts/pre_submit_gate.py skills/jurnal-ilmiah/examples/sampel-naskah-uji.md --scope-keywords "cnn,citra,medis" --require-bilingual --blind-review --offline
+          python skills/jurnal-ilmiah/scripts/predatory_check.py --name "Test Journal" --issn 0028-0836 --apc-usd 0 --review-days 45

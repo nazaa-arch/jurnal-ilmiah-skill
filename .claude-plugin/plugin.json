@@ -1,8 +1,18 @@
 {
   "name": "jurnal-ilmiah",
-  "version": "1.0.0",
-  "description": "Skill penulisan jurnal ilmiah Bahasa Indonesia & English (IMRaD, abstrak bilingual, EYD V, academic English, APA/IEEE, SINTA/Scopus, response to reviewers).",
+  "version": "2.0.0",
+  "description": "Skill portabel & modular penulisan jurnal ilmiah ID & EN (IMRaD, EYD V, academic English, APA 7/IEEE/Harvard/Vancouver, SINTA/Scopus, response to reviewers, deklarasi etika & AI) dengan script verifikasi DOI/sitasi/predator zero-dependency dan gate fail-fast periksa-submit.",
   "author": { "name": "nazaa-arch" },
   "license": "MIT",
-  "keywords": ["academic-writing", "journal", "jurnal", "indonesian", "skill"]
+  "keywords": [
+    "academic-writing",
+    "journal",
+    "jurnal",
+    "indonesian",
+    "imrad",
+    "crossref",
+    "doi",
+    "skill",
+    "agent-skills"
+  ]
 }
