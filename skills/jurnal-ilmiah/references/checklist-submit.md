@@ -7,7 +7,7 @@
 | Gate | Pemeriksaan | Jika `FATAL` |
 | --- | --- | --- |
 | **1. Scope** | Topik & kontribusi sesuai *aims & scope* jurnal target | **BERHENTI.** Sarankan penyesuaian framing atau alternatif jurnal. |
-| **2. Struktur & Kebersihan** | Abstrak bilingual (bila wajib), bagian IMRaD lengkap, tidak ada `[PERLU SITASI]`/`[ISI: ...]`, anonimitas *blind review* | **BERHENTI.** Lengkapi struktur / hapus placeholder / anonimkan identitas. |
+| **2. Struktur, Kebersihan & Tata Letak** | Abstrak bilingual (bila wajib), IMRaD lengkap, tanpa placeholder, anonimitas *blind review*, serta `scripts/check_layout_elements.py` (rumus, tabel, gambar, heading) | **BERHENTI** pada `FATAL`. Lengkapi struktur / hapus placeholder / perbaiki elemen yatim. |
 | **3. Konsistensi Sitasi** | `scripts/check_reference_consistency.py` — semua sitasi dalam teks punya entri di daftar pustaka (dan sebaliknya) | **BERHENTI.** Perbaiki sitasi yang hilang atau tidak tercantum. |
 | **4. Validitas DOI** | `scripts/check_doi.py` — sintaks valid, resolve Crossref, tahun & penulis cocok | **BERHENTI.** Perbaiki DOI salah/mati atau hapus klaim belum terverifikasi. |
 | **5. Batas Kata, Gaya & Kealamian Anti-AI** | `scripts/word_count.py` + `scripts/style_naturalness_check.py` + audit EYD V / *academic English*, konsistensi angka | Laporkan perbaikan akhir sebelum ekspor `.docx` / LaTeX. |
@@ -20,9 +20,11 @@
 - [ ] *Research gap* dan *novelty* tertulis eksplisit di Pendahuluan
 - [ ] Abstrak ID & EN setara isi dan angka; kata kunci ID & EN (indikasi umum 3–6 frasa)
 
-### Metode, Tabel & Gambar
+### Metode, Rumus, Tabel, Gambar & Tata Letak
 - [ ] Metode cukup rinci untuk direplikasi (sumber data, jumlah sampel, parameter, metrik, uji statistik)
-- [ ] Semua tabel dan gambar bernomor, berjudul, dirujuk di teks, dan resolusi memadai (indikasi umum ≥ 300 dpi)
+- [ ] Rumus bernomor `(1)`, diberi tanda baca kalimat (`,` / `.`), simbol didefinisikan (`where` / `dengan ... menyatakan`), dan tidak yatim
+- [ ] Judul tabel **di atas tabel** (*booktabs*, *footnote* jika ada), judul gambar **di bawah gambar** (*self-contained*, ≥ 300 dpi)
+- [ ] Lolos audit `scripts/check_layout_elements.py` (penomoran urut, semua dirujuk, tanpa *"di bawah ini"* / *"below"*, hierarki heading rapi)
 
 ### Referensi & Integritas
 - [ ] Seluruh sitasi ↔ daftar pustaka cocok dua arah (`check_reference_consistency.py`)

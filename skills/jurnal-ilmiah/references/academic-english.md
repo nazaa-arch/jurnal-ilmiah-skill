@@ -1,6 +1,6 @@
 # Academic English Style Guide (Scopus Q1–Q3 & SINTA 1 Standard)
 
-Use this reference when drafting, editing, or translating English manuscripts or bilingual abstracts. Quantitative cadence and anti-AI rules are calibrated on **2,413 English abstracts and 274 full-text IMRaD articles** across Scopus Q1–Q3 and SINTA 1 (1.51 million body words; see `references/pola-korpus-scopus-sinta.md`). **Always prioritize the target journal's author guidelines.**
+Use this reference when drafting, editing, or translating English manuscripts or bilingual abstracts. Quantitative cadence and anti-AI rules are calibrated on **12,013 English abstracts and 718 full-text IMRaD articles** across Scopus Q1–Q3 and SINTA 1 (3.97 million body words; see `references/pola-korpus-scopus-sinta.md`, and `references/rumus-tabel-gambar-layout.md` for equations, tables, figures, and layout). **Always prioritize the target journal's author guidelines.**
 
 ## 1. Prose Cadence, *Burstiness* & Tier-Appropriate Voice
 

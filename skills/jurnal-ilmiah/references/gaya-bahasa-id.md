@@ -1,6 +1,6 @@
 # Gaya Bahasa Indonesia Ilmiah (SINTA 1–2 & EYD V/KBBI)
 
-Gunakan rujukan ini saat menulis, menyunting, atau memeriksa naskah Bahasa Indonesia. Pola kalimat dan ritme dikalibrasi dari korpus **407 abstrak dan 76 artikel *full-text* IMRaD SINTA 1–2** (250.532 kata isi; lihat `references/pola-korpus-scopus-sinta.md`). **Gaya selingkung jurnal selalu lebih utama.**
+Gunakan rujukan ini saat menulis, menyunting, atau memeriksa naskah Bahasa Indonesia. Pola kalimat dan ritme dikalibrasi dari korpus **1.507 abstrak dan 161 artikel *full-text* IMRaD SINTA 1–2** (530.977 kata isi; lihat `references/pola-korpus-scopus-sinta.md` dan `references/rumus-tabel-gambar-layout.md` untuk standar rumus, tabel, gambar, serta tata letak). **Gaya selingkung jurnal selalu lebih utama.**
 
 ## 1. Variasi Panjang Kalimat (*Burstiness*) & Sudut Pandang
 

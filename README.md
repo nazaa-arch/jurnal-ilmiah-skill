@@ -4,6 +4,12 @@ Skill **lintas-agent** (*Agent Skills* standar generik) untuk menulis, merevisi,
 
 *A portable, modular, and verification-backed Agent Skill for writing, revising, and checking scientific journal articles in Indonesian and English.*
 
+## Apa yang Baru di `v2.2.0`
+
+- **Ekspansi korpus +10.700 artikel baru → total 13.520 abstrak unik & 879 *full-text* IMRaD (7,39 juta kata):** Scopus Q1 (2.880/260), Q2 (2.880/260), Q3 (2.640/97), SINTA 1 (2.350/107), dan SINTA 2 (2.770/155), mencakup **3.308 tabel**, **4.858 gambar**, **3.800+ rumus**, dan **262 PDF OJS** untuk audit tata letak.
+- **Rujukan baru `references/rumus-tabel-gambar-layout.md`:** standar empiris penulisan rumus (tanda baca, definisi `where`/`dengan`, rujukan `Eq. (1)`/`Equation (1)`/`Persamaan (1)`), tabel *booktabs* & *footnote*, caption gambar *self-contained* & multi-panel, serta tata letak A4 1/2 kolom & font.
+- **Script baru `check_layout_elements.py` (zero-dependency):** mengaudit penomoran, elemen yatim, rujukan putus, posisi caption tabel, konsistensi `Fig.`/`Figure` & `Eq.`/`Equation`, rujukan posisional (`below`/`di bawah ini`), `"di mana"` setelah rumus, dan lompatan hierarki heading; terintegrasi ke **Gate 2** pada `pre_submit_gate.py`.
+
 ## Apa yang Baru di `v2.1.0`
 
 - **Kalibrasi empiris korpus nyata (2.820 abstrak + 350 *full-text* IMRaD, 2,36 juta kata):** analisis kuantitatif atas jurnal **Scopus Q1 (580/95)**, **Q2 (580/85)**, **Q3 (540/40)**, **SINTA 1 (500/55)**, dan **SINTA 2 (620/75)** menghasilkan rujukan baru `references/pola-korpus-scopus-sinta.md`.
@@ -34,8 +40,9 @@ jurnal-ilmiah-skill/
 ├── skills/
 │   └── jurnal-ilmiah/
 │       ├── SKILL.md                   # Induk ringkas (frontmatter generik)
-│       ├── references/                # 10 panduan modular (dimuat sesuai kebutuhan)
+│       ├── references/                # 11 panduan modular (dimuat sesuai kebutuhan)
 │       │   ├── pola-korpus-scopus-sinta.md
+│       │   ├── rumus-tabel-gambar-layout.md
 │       │   ├── gaya-bahasa-id.md
 │       │   ├── academic-english.md
 │       │   ├── phrasebank.md
@@ -45,9 +52,10 @@ jurnal-ilmiah-skill/
 │       │   ├── skripsi-ke-artikel.md
 │       │   ├── checklist-submit.md
 │       │   └── deklarasi-etika-ai.md
-│       ├── scripts/                   # 7 script Python 3.7+ zero-dependency
+│       ├── scripts/                   # 8 script Python 3.7+ zero-dependency
 │       │   ├── _text_io.py
 │       │   ├── check_doi.py
+│       │   ├── check_layout_elements.py
 │       │   ├── check_reference_consistency.py
 │       │   ├── predatory_check.py
 │       │   ├── style_naturalness_check.py
@@ -107,6 +115,9 @@ python skills/jurnal-ilmiah/scripts/word_count.py naskah.md --min-words 3000 --m
 
 # 5. Audit kealamian gaya bahasa & deteksi pola AI (Scopus Q1–Q3 / SINTA 1–2)
 python skills/jurnal-ilmiah/scripts/style_naturalness_check.py naskah.md --lang auto --tier scopus-q1
+
+# 6. Audit rumus, tabel, gambar, caption & hierarki heading
+python skills/jurnal-ilmiah/scripts/check_layout_elements.py naskah.md
 ```
 
 > **Catatan akses internet:** `check_doi.py` (dan opsi `--online` pada `predatory_check.py`) memerlukan koneksi ke Crossref / DOAJ API. Tanpa internet, gunakan `--offline` (hanya validasi sintaks DOI) — script tetap berjalan tanpa *crash* dan menampilkan peringatan yang jelas.

@@ -31,6 +31,7 @@ if _SCRIPT_DIR not in sys.path:
 
 from _text_io import read_document_text, read_docx_core_author  # noqa: E402
 from check_doi import extract_dois_with_context, verify_dois  # noqa: E402
+from check_layout_elements import analyze_layout_elements  # noqa: E402
 from check_reference_consistency import check_consistency  # noqa: E402
 from style_naturalness_check import analyze_style_naturalness  # noqa: E402
 from word_count import analyze_word_counts  # noqa: E402
@@ -112,6 +113,7 @@ def _gate_scope(text: str, scope_keywords: List[str]) -> Dict[str, Any]:
 def _gate_structure(
     text: str,
     *,
+    is_latex: bool = False,
     require_bilingual: bool,
     blind_review: bool,
     docx_author: Optional[str],
@@ -151,6 +153,15 @@ def _gate_structure(
             fatals.append(
                 "Metadata Author pada file .docx masih terisi ('{}') — hapus untuk blind review.".format(docx_author)
             )
+
+    layout_report = analyze_layout_elements(text, is_latex=is_latex)
+    if layout_report["findings"]:
+        cats = ", ".join(f["category"] for f in layout_report["findings"])
+        warns.append(
+            "Tata letak/rumus/tabel/gambar (skor {}/100): {}. Jalankan scripts/check_layout_elements.py untuk rincian.".format(
+                layout_report["layout_score"], cats
+            )
+        )
 
     if fatals:
         return {"gate": 2, "name": "Struktur & kebersihan naskah", "status": "FATAL", "details": fatals + warns}
@@ -304,6 +315,7 @@ def run_pre_submit_gate(
             "Struktur & kebersihan naskah",
             lambda: _gate_structure(
                 text,
+                is_latex=is_latex,
                 require_bilingual=require_bilingual,
                 blind_review=blind_review,
                 docx_author=docx_author,

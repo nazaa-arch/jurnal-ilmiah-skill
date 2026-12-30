@@ -1,6 +1,6 @@
 ---
 name: jurnal-ilmiah
-description: Menulis, merevisi, menerjemahkan, dan memverifikasi artikel jurnal ilmiah Bahasa Indonesia & English (IMRaD, abstrak bilingual, EYD V/KBBI, academic English, APA 7/IEEE/Harvard/Vancouver, SINTA/Garuda/Scopus/WoS, response to reviewers, deklarasi etika & AI). Gaya bahasa dikalibrasi dari korpus empiris 2.820 abstrak & 350 full-text IMRaD Scopus Q1–Q3 dan SINTA 1–2 agar berkualitas tinggi dan alami (tidak terasa seperti AI). Dilengkapi script verifikasi zero-dependency (konsistensi sitasi, Crossref DOI, indikator jurnal predator, hitung kata IMRaD, audit kealamian gaya anti-AI) dan mode gate fail-fast periksa-submit. Use for journal article, paper, manuscript, skripsi→jurnal, artikel ilmiah, abstrak, literature review, response to reviewers, pre-submit check.
+description: Menulis, merevisi, menerjemahkan, dan memverifikasi artikel jurnal ilmiah Bahasa Indonesia & English (IMRaD, abstrak bilingual, EYD V/KBBI, academic English, APA 7/IEEE/Harvard/Vancouver, SINTA/Garuda/Scopus/WoS, response to reviewers, deklarasi etika & AI). Dikalibrasi dari korpus empiris 13.520 abstrak & 879 full-text IMRaD Scopus Q1–Q3 dan SINTA 1–2 (7,39 juta kata; 3.308 tabel, 4.858 gambar, 3.800+ rumus) agar berkualitas tinggi, tata letak presisi, dan alami (tidak terasa AI). Dilengkapi 8 script verifikasi zero-dependency (sitasi, Crossref DOI, jurnal predator, hitung kata, audit anti-AI, audit rumus/tabel/gambar/layout) dan gate fail-fast periksa-submit. Use for journal article, paper, manuscript, skripsi→jurnal, artikel ilmiah, abstrak, literature review, response to reviewers, pre-submit check.
 ---
 
 # Penulisan Jurnal Ilmiah (ID & EN)
@@ -13,7 +13,7 @@ Bahasa keluaran mengikuti permintaan user. Jika target belum jelas, tanyakan nam
 - **Jangan mengisi hasil penelitian fiktif.** Minta data asli dari user atau beri penanda `[ISI: akurasi model / nilai p]`.
 - **Parafrase substantif** (ubah struktur kalimat dan sintesis argumen, bukan ganti sinonim saja) dan tetap cantumkan sitasi. Ingatkan user mengecek similarity (Turnitin/iThenticate; indikasi umum ≤ 20–25%, selalu ikuti aturan jurnal).
 - **Kepatuhan kebijakan AI jurnal:** banyak jurnal mewajibkan pernyataan penggunaan AI; AI tidak boleh dicantumkan sebagai penulis (*author*). Lihat `references/deklarasi-etika-ai.md`.
-- **Verifikasi faktual sebelum menyatakan "siap submit":** jalankan script di `scripts/` bila lingkungan mendukung Python 3.7+ (lihat §3). Jika tidak ada akses internet, nyatakan dengan jujur bahwa validasi DOI online dilewati.
+- **Verifikasi faktual sebelum menyatakan "siap submit":** jalankan script di `scripts/` bila lingkungan mendukung Python 3.7+ (lihat §4). Jika tidak ada akses internet, nyatakan dengan jujur bahwa validasi DOI online dilewati.
 
 ## 1. Mode Operasi
 
@@ -21,23 +21,25 @@ Bahasa keluaran mengikuti permintaan user. Jika target belum jelas, tanyakan nam
 - **`/jurnal-ilmiah periksa-submit` (gate *fail-fast*):** pemeriksaan pra-kirim berurutan dari yang termurah dan paling mematikan. **Berhenti segera begitu menemukan satu masalah `FATAL` — laporkan temuan dan cara perbaikinya, jangan lanjut ke gerbang berikutnya.**
 
   Urutan 5 gerbang:
-  1. **Scope jurnal:** cocokkan topik & kontribusi naskah terhadap *aims & scope* jurnal target (baca *author guidelines* bila user memberi URL/teks).
-  2. **Struktur wajib & kebersihan naskah:** abstrak bilingual (bila diminta), pernyataan etik/AI/konflik kepentingan, tidak ada placeholder `[PERLU SITASI]`/`[ISI: ...]`, serta anonimitas bila *blind review*.
+  1. **Scope jurnal:** cocokkan topik & kontribusi naskah terhadap *aims & scope* jurnal target.
+  2. **Struktur, kebersihan & tata letak:** abstrak bilingual (bila diminta), deklarasi etik/AI, tidak ada placeholder `[PERLU SITASI]`/`[ISI: ...]`, anonimitas *blind review*, serta audit rumus/tabel/gambar/heading (`scripts/check_layout_elements.py`).
   3. **Konsistensi sitasi dua arah:** jalankan `scripts/check_reference_consistency.py`.
   4. **Validitas DOI & kecocokan metadata:** jalankan `scripts/check_doi.py` (tambahkan `--offline` bila tidak ada internet).
-  5. **Batas kata, gaya bahasa & kealamian anti-AI:** jalankan `scripts/word_count.py` dan `scripts/style_naturalness_check.py`, lalu audit EYD V atau *academic English* dan kejelasan argumen.
+  5. **Batas kata, gaya bahasa & kealamian anti-AI:** jalankan `scripts/word_count.py` dan `scripts/style_naturalness_check.py`, lalu audit EYD V atau *academic English*.
 
   Runner otomatis: `python scripts/pre_submit_gate.py <naskah> [opsi]` (berhenti otomatis di gerbang `FATAL` pertama).
 
-## 2. Prinsip Gaya Alami Berbasis Korpus (Scopus Q1–Q3 & SINTA 1–2, Anti-AI)
+## 2. Prinsip Gaya Alami & Tata Letak (Korpus 13.520 Artikel, Anti-AI)
 
-Ringkasan temuan empiris dari **2.820 abstrak & 350 *full-text* IMRaD** (2,36 juta kata; rincian di `references/pola-korpus-scopus-sinta.md`):
+Ringkasan empiris dari **13.520 abstrak & 879 *full-text* IMRaD** (7,39 juta kata; rincian di `references/pola-korpus-scopus-sinta.md` dan `references/rumus-tabel-gambar-layout.md`):
 
-- **Variasi ritme (*burstiness*), bukan panjang seragam:** Scopus Q1–Q3 EN mean **23,3–24,7 kata** (IQR 16–31, CV **0,43–0,45**); SINTA 1 EN mean **22,2** (CV **0,49**); SINTA 1–2 ID mean **20,0 kata** (IQR 12–25, CV **0,48–0,55**). Selipkan kalimat pendek tegas (8–12 kata) di antara kalimat analitis.
-- **Sesuaikan *voice* dengan peringkat jurnal:** Scopus Q1–Q2 lazim memakai aktif `we/our/us` (4,2–5,1/1k kata) selain pasif; SINTA 1–2 memilih impersonal (`this study` / `penelitian ini` ~2,0/1k dan verba pasif `di-` ~22,8/1k).
-- **Buang klise AI (empiris 0,00–0,05/1k di korpus):** EN hindari *delve, tapestry, testament, realm, embark, in today's, harness, meticulous, groundbreaking, seamlessly, paramount, multifaceted, pivotal, underscore, plays a crucial role*; ID hindari *menyelami, menggarisbawahi, tidak dapat dipungkiri, seiring dengan perkembangan, peran yang sangat vital, bukti nyata, wawasan yang berharga, krusial, lanskap, di era digital*.
-- **Batasi tanda & pola robotik:** hindari em-dash (`—`; SINTA 2 hanya 0,02/1k, Scopus Q1 0,55/1k), potong ekor partisipial (`", thereby highlighting…"`), batasi rantai transisi (`Furthermore/Moreover/Additionally`, `Selain itu/Lebih lanjut`), dan **tulis paragraf naratif utuh** (bukan pecahan *bullet list*).
-- **Langsung ke substansi:** buka Pendahuluan dengan masalah/data domain, tutup paragraf dengan angka/implikasi/keterbatasan nyata—bukan kalimat promosi kosong.
+- **Variasi ritme (*burstiness*), bukan panjang seragam:** Scopus Q1–Q3 EN mean **23,5–24,4 kata** (IQR 16–30, CV **0,44–0,46**); SINTA 1 EN mean **22,2** (CV **0,48**); SINTA 2 ID mean **20,2** (IQR 12–25, CV **0,54**). Selipkan kalimat pendek tegas (8–12 kata) di antara kalimat analitis.
+- **Sesuaikan *voice* dengan tier:** Scopus Q1–Q2 lazim memakai aktif `we/our/us` (5,1–5,5/1k kata); SINTA 1–2 lebih impersonal (`penelitian ini` / `this study` ~2,0/1k dan pasif `di-` ~21,5/1k).
+- **Buang klise AI & tanda robotik:** hindari *delve, tapestry, testament, realm, embark, harness, meticulous, groundbreaking, seamlessly, pivotal, underscore, plays a crucial role* (EN) serta *menyelami, menggarisbawahi, tidak dapat dipungkiri, peran yang sangat vital, bukti nyata, wawasan yang berharga, krusial, lanskap, di era digital* (ID). Batasi em-dash (`—`; SINTA 2: 0,07/1k), potong ekor partisipial (`", thereby highlighting…"`), batasi rantai transisi (`Furthermore/Moreover/Selain itu`), dan tulis paragraf naratif utuh.
+- **Rumus, tabel, gambar & tata letak presisi:**
+  - **Layout:** SINTA 2 mayoritas A4 2 kolom (70,3%, 10 pt, 8 hlm, R&D digabung 71,6%); SINTA 1 mayoritas 1 kolom (66,3%, 11 pt, 14 hlm); Scopus Q1–Q3 memisah `Results` & `Discussion` (>90%).
+  - **Rumus:** bernomor rata kanan `(1)` dengan tanda baca kalimat (`,` / `.`), definisi simbol tepat di bawah (`where ...` / `dengan ... menyatakan ...`, hindari *"di mana"*), rujukan konsisten (`Eq. (1)` Q1/Q3 · `Equation (1)` Q2/SINTA 1 · `Persamaan (1)` SINTA 2 ID).
+  - **Tabel & Gambar:** judul **di atas tabel** (*booktabs* tanpa garis vertikal, *footnote* di bawah; Q1: 33,8%) dan **di bawah gambar** (caption *self-contained*; Q1 median 40 kata vs SINTA 2 4 kata). Konsisten `Fig. 1` / `Figure 1` / `Gambar 1`, tidak ada elemen yatim, dan hindari rujukan posisional (*"di bawah ini"* / *"below"*).
 
 ## 3. Alur Kerja 5 Langkah & Struktur Inti IMRaD
 
@@ -52,11 +54,11 @@ Ringkasan temuan empiris dari **2.820 abstrak & 350 *full-text* IMRaD** (2,36 ju
 | Judul / Title | Spesifik (variabel, metode, objek); hindari "Analisis tentang…" & singkatan | ID ≤ 14–20 kata, EN ≤ 12–15 kata |
 | Abstrak / Abstract | 1 paragraf: latar → tujuan → metode → hasil **berangka** → simpulan/implikasi; tanpa sitasi | 150–250 kata |
 | Kata kunci / Keywords | Spesifik, tidak mengulang judul persis; urut abjad bila diminta | 3–6 frasa |
-| Pendahuluan / Introduction | Corong: konteks → masalah → studi terdahulu → **research gap** → tujuan & *novelty* | 15–20% (banyak jurnal memisah Tinjauan Pustaka) |
-| Metode / Methods | Replikabel: desain, data, alat + versi, parameter, metrik/uji statistik, diagram alur | 20–25% |
-| Hasil / Results | Fakta objektif + tabel/gambar bernomor & dirujuk; jangan menyalin seluruh isi tabel | 20–25% |
-| Pembahasan / Discussion | Makna hasil, bandingkan studi terdahulu, alasan perbedaan, implikasi, **keterbatasan** | 20–25% (*Hasil & Pembahasan* sering digabung) |
-| Kesimpulan / Conclusion | Jawab tujuan tanpa angka baru/sitasi; saran penelitian lanjut | 5–10% |
+| Pendahuluan / Introduction | Corong: konteks → masalah → studi terdahulu → **research gap** → tujuan & *novelty* | 15–20% (korpus Q1–Q3: ~22%) |
+| Metode / Methods | Replikabel: desain, data, alat + versi, parameter, metrik/uji statistik, rumus | 20–34% |
+| Hasil / Results | Fakta objektif + tabel/gambar bernomor & dirujuk; jangan menyalin seluruh isi tabel | 20–34% |
+| Pembahasan / Discussion | Makna hasil, bandingkan studi terdahulu, alasan perbedaan, implikasi, **keterbatasan** | 20–30% (SINTA 2 sering digabung) |
+| Kesimpulan / Conclusion | Jawab tujuan tanpa angka baru/sitasi; saran penelitian lanjut | 5–10% (korpus: 6–8%) |
 | Deklarasi akhir | Pendanaan, kontribusi (CRediT), konflik kepentingan, etik, ketersediaan data/kode, penggunaan AI | Sesuai template |
 
 ## 4. Script Verifikasi Otomatis (Zero-Dependency, Python 3.7+)
@@ -66,6 +68,9 @@ Semua script berada relatif terhadap folder skill ini (`skills/jurnal-ilmiah/scr
 ```bash
 # Gate pra-submit 5 tahap (fail-fast)
 python scripts/pre_submit_gate.py naskah.md --scope-keywords "cnn,citra,medis" --blind-review
+
+# Audit rumus, tabel, gambar, caption & hierarki heading
+python scripts/check_layout_elements.py naskah.md
 
 # Audit kealamian gaya & deteksi pola AI berbasis korpus Scopus Q1–Q3 / SINTA 1–2
 python scripts/style_naturalness_check.py naskah.md --lang auto --tier scopus-q1
@@ -87,7 +92,8 @@ python scripts/word_count.py naskah.md --min-words 3000 --max-words 6000
 
 | Permintaan user | Muat file |
 | --- | --- |
-| Bukti empiris korpus Scopus Q1–Q3 & SINTA 1–2 (ritme, *voice*, anti-AI) | `references/pola-korpus-scopus-sinta.md` |
+| Bukti empiris korpus 13.520 artikel (ritme, *voice*, anti-AI) | `references/pola-korpus-scopus-sinta.md` |
+| Rumus, notasi matematis, tabel *booktabs*, gambar, & tata letak | `references/rumus-tabel-gambar-layout.md` |
 | Gaya bahasa Indonesia, SINTA 1–2, EYD V / KBBI, angka/satuan | `references/gaya-bahasa-id.md` |
 | *Academic English* Scopus Q1–Q3, tenses, *hedging*, anti-AI, ID→EN | `references/academic-english.md` |
 | Frasa alami berbasis korpus / *phrasebank* dua bahasa | `references/phrasebank.md` |
