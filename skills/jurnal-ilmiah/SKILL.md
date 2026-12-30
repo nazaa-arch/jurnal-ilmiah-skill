@@ -1,11 +1,11 @@
 ---
 name: jurnal-ilmiah
-description: Menulis, merevisi, menerjemahkan, dan memverifikasi artikel jurnal ilmiah Bahasa Indonesia & English (IMRaD, abstrak bilingual, EYD V/KBBI, academic English, APA 7/IEEE/Harvard/Vancouver, SINTA/Garuda/Scopus/WoS, response to reviewers, deklarasi etika & AI). Dilengkapi script verifikasi zero-dependency (konsistensi sitasi, Crossref DOI, indikator jurnal predator, hitung kata IMRaD) dan mode gate fail-fast periksa-submit. Use for journal article, paper, manuscript, skripsi→jurnal, artikel ilmiah, abstrak, literature review, response to reviewers, pre-submit check.
+description: Menulis, merevisi, menerjemahkan, dan memverifikasi artikel jurnal ilmiah Bahasa Indonesia & English (IMRaD, abstrak bilingual, EYD V/KBBI, academic English, APA 7/IEEE/Harvard/Vancouver, SINTA/Garuda/Scopus/WoS, response to reviewers, deklarasi etika & AI). Gaya bahasa dikalibrasi dari korpus empiris 2.820 abstrak & 350 full-text IMRaD Scopus Q1–Q3 dan SINTA 1–2 agar berkualitas tinggi dan alami (tidak terasa seperti AI). Dilengkapi script verifikasi zero-dependency (konsistensi sitasi, Crossref DOI, indikator jurnal predator, hitung kata IMRaD, audit kealamian gaya anti-AI) dan mode gate fail-fast periksa-submit. Use for journal article, paper, manuscript, skripsi→jurnal, artikel ilmiah, abstrak, literature review, response to reviewers, pre-submit check.
 ---
 
 # Penulisan Jurnal Ilmiah (ID & EN)
 
-Bahasa keluaran mengikuti permintaan user. Jika target belum jelas, tanyakan nama jurnal / peringkat SINTA / Scopus Q / gaya sitasi — **template dan gaya selingkung jurnal selalu menang atas aturan umum di sini**. Semua angka pedoman (batas similarity, jumlah referensi, panjang abstrak, proporsi bagian) bersifat **indikasi umum**, bukan aturan mutlak.
+Bahasa keluaran mengikuti permintaan user. Jika target belum jelas, tanyakan nama jurnal / peringkat SINTA / Scopus Q / gaya sitasi — **template dan gaya selingkung jurnal selalu menang atas aturan umum di sini**. Semua angka pedoman (batas similarity, jumlah referensi, panjang abstrak, proporsi bagian, baseline korpus) bersifat **indikasi umum**, bukan aturan mutlak.
 
 ## 0. Aturan Wajib (Integritas)
 
@@ -25,16 +25,26 @@ Bahasa keluaran mengikuti permintaan user. Jika target belum jelas, tanyakan nam
   2. **Struktur wajib & kebersihan naskah:** abstrak bilingual (bila diminta), pernyataan etik/AI/konflik kepentingan, tidak ada placeholder `[PERLU SITASI]`/`[ISI: ...]`, serta anonimitas bila *blind review*.
   3. **Konsistensi sitasi dua arah:** jalankan `scripts/check_reference_consistency.py`.
   4. **Validitas DOI & kecocokan metadata:** jalankan `scripts/check_doi.py` (tambahkan `--offline` bila tidak ada internet).
-  5. **Batas kata & gaya bahasa:** jalankan `scripts/word_count.py`, lalu audit EYD V atau *academic English* dan kejelasan argumen.
+  5. **Batas kata, gaya bahasa & kealamian anti-AI:** jalankan `scripts/word_count.py` dan `scripts/style_naturalness_check.py`, lalu audit EYD V atau *academic English* dan kejelasan argumen.
 
   Runner otomatis: `python scripts/pre_submit_gate.py <naskah> [opsi]` (berhenti otomatis di gerbang `FATAL` pertama).
 
-## 2. Alur Kerja 5 Langkah & Struktur Inti IMRaD
+## 2. Prinsip Gaya Alami Berbasis Korpus (Scopus Q1–Q3 & SINTA 1–2, Anti-AI)
+
+Ringkasan temuan empiris dari **2.820 abstrak & 350 *full-text* IMRaD** (2,36 juta kata; rincian di `references/pola-korpus-scopus-sinta.md`):
+
+- **Variasi ritme (*burstiness*), bukan panjang seragam:** Scopus Q1–Q3 EN mean **23,3–24,7 kata** (IQR 16–31, CV **0,43–0,45**); SINTA 1 EN mean **22,2** (CV **0,49**); SINTA 1–2 ID mean **20,0 kata** (IQR 12–25, CV **0,48–0,55**). Selipkan kalimat pendek tegas (8–12 kata) di antara kalimat analitis.
+- **Sesuaikan *voice* dengan peringkat jurnal:** Scopus Q1–Q2 lazim memakai aktif `we/our/us` (4,2–5,1/1k kata) selain pasif; SINTA 1–2 memilih impersonal (`this study` / `penelitian ini` ~2,0/1k dan verba pasif `di-` ~22,8/1k).
+- **Buang klise AI (empiris 0,00–0,05/1k di korpus):** EN hindari *delve, tapestry, testament, realm, embark, in today's, harness, meticulous, groundbreaking, seamlessly, paramount, multifaceted, pivotal, underscore, plays a crucial role*; ID hindari *menyelami, menggarisbawahi, tidak dapat dipungkiri, seiring dengan perkembangan, peran yang sangat vital, bukti nyata, wawasan yang berharga, krusial, lanskap, di era digital*.
+- **Batasi tanda & pola robotik:** hindari em-dash (`—`; SINTA 2 hanya 0,02/1k, Scopus Q1 0,55/1k), potong ekor partisipial (`", thereby highlighting…"`), batasi rantai transisi (`Furthermore/Moreover/Additionally`, `Selain itu/Lebih lanjut`), dan **tulis paragraf naratif utuh** (bukan pecahan *bullet list*).
+- **Langsung ke substansi:** buka Pendahuluan dengan masalah/data domain, tutup paragraf dengan angka/implikasi/keterbatasan nyata—bukan kalimat promosi kosong.
+
+## 3. Alur Kerja 5 Langkah & Struktur Inti IMRaD
 
 1. **Brief:** kumpulkan topik, bidang, target jurnal + template (.docx/LaTeX), batas kata, gaya sitasi, bahasa, data/hasil asli, dan file referensi (BibTeX/RIS/Zotero/Mendeley).
 2. **Outline IMRaD:** susun poin klaim per bagian beserta referensi pendukung → minta persetujuan user sebelum menulis panjang.
 3. **Draf per bagian** (urutan efektif: Metode → Hasil → Pembahasan → Pendahuluan → Kesimpulan → Abstrak → Judul).
-4. **Revisi & verifikasi:** cek koherensi, konsistensi istilah, kesamaan angka abstrak = tabel = teks, lalu jalankan script di §3.
+4. **Revisi & verifikasi:** cek koherensi, konsistensi istilah, kesamaan angka abstrak = tabel = teks, lalu jalankan script di §4.
 5. **Output:** susun sesuai template jurnal (.docx atau LaTeX/Overleaf; daftar pustaka via BibTeX bila memungkinkan).
 
 | Bagian | Isi inti | Indikasi umum |
@@ -49,13 +59,16 @@ Bahasa keluaran mengikuti permintaan user. Jika target belum jelas, tanyakan nam
 | Kesimpulan / Conclusion | Jawab tujuan tanpa angka baru/sitasi; saran penelitian lanjut | 5–10% |
 | Deklarasi akhir | Pendanaan, kontribusi (CRediT), konflik kepentingan, etik, ketersediaan data/kode, penggunaan AI | Sesuai template |
 
-## 3. Script Verifikasi Otomatis (Zero-Dependency, Python 3.7+)
+## 4. Script Verifikasi Otomatis (Zero-Dependency, Python 3.7+)
 
 Semua script berada relatif terhadap folder skill ini (`skills/jurnal-ilmiah/scripts/`), mendukung `.md`, `.txt`, `.tex`, `.bib`, dan `.docx` tanpa `pip install`:
 
 ```bash
 # Gate pra-submit 5 tahap (fail-fast)
 python scripts/pre_submit_gate.py naskah.md --scope-keywords "cnn,citra,medis" --blind-review
+
+# Audit kealamian gaya & deteksi pola AI berbasis korpus Scopus Q1–Q3 / SINTA 1–2
+python scripts/style_naturalness_check.py naskah.md --lang auto --tier scopus-q1
 
 # Konsistensi sitasi in-text <-> daftar pustaka (auto | apa | ieee | bibtex)
 python scripts/check_reference_consistency.py naskah.md --style auto
@@ -70,13 +83,14 @@ python scripts/predatory_check.py --name "Nama Jurnal" --issn 1234-5678 --apc-us
 python scripts/word_count.py naskah.md --min-words 3000 --max-words 6000
 ```
 
-## 4. Tabel Rute Rujukan (Muat Hanya Saat Relevan)
+## 5. Tabel Rute Rujukan (Muat Hanya Saat Relevan)
 
 | Permintaan user | Muat file |
 | --- | --- |
-| Gaya bahasa Indonesia, kata baku, EYD V / KBBI, angka/satuan | `references/gaya-bahasa-id.md` |
-| *Academic English*, tenses, *hedging*, kesalahan umum ID→EN | `references/academic-english.md` |
-| Frasa siap pakai / *phrasebank* dua bahasa | `references/phrasebank.md` |
+| Bukti empiris korpus Scopus Q1–Q3 & SINTA 1–2 (ritme, *voice*, anti-AI) | `references/pola-korpus-scopus-sinta.md` |
+| Gaya bahasa Indonesia, SINTA 1–2, EYD V / KBBI, angka/satuan | `references/gaya-bahasa-id.md` |
+| *Academic English* Scopus Q1–Q3, tenses, *hedging*, anti-AI, ID→EN | `references/academic-english.md` |
+| Frasa alami berbasis korpus / *phrasebank* dua bahasa | `references/phrasebank.md` |
 | Format sitasi APA 7, IEEE, Harvard, Vancouver, BibTeX, Crossref | `references/sitasi.md` |
 | Pilih jurnal target SINTA/Garuda/Scopus/WoS & cek jurnal predator | `references/target-jurnal-predator.md` |
 | Balas komentar reviewer (*major/minor revision*) | `references/response-reviewer.md` |

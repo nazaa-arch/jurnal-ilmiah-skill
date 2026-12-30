@@ -10,7 +10,7 @@
 | **2. Struktur & Kebersihan** | Abstrak bilingual (bila wajib), bagian IMRaD lengkap, tidak ada `[PERLU SITASI]`/`[ISI: ...]`, anonimitas *blind review* | **BERHENTI.** Lengkapi struktur / hapus placeholder / anonimkan identitas. |
 | **3. Konsistensi Sitasi** | `scripts/check_reference_consistency.py` — semua sitasi dalam teks punya entri di daftar pustaka (dan sebaliknya) | **BERHENTI.** Perbaiki sitasi yang hilang atau tidak tercantum. |
 | **4. Validitas DOI** | `scripts/check_doi.py` — sintaks valid, resolve Crossref, tahun & penulis cocok | **BERHENTI.** Perbaiki DOI salah/mati atau hapus klaim belum terverifikasi. |
-| **5. Batas Kata & Gaya** | `scripts/word_count.py` + audit EYD V / *academic English*, konsistensi angka | Laporkan perbaikan akhir sebelum ekspor `.docx` / LaTeX. |
+| **5. Batas Kata, Gaya & Kealamian Anti-AI** | `scripts/word_count.py` + `scripts/style_naturalness_check.py` + audit EYD V / *academic English*, konsistensi angka | Laporkan perbaikan akhir sebelum ekspor `.docx` / LaTeX. |
 
 ## 2. Checklist Lengkap Sebelum Klik *Submit*
 
@@ -36,6 +36,7 @@
 - [ ] Pernyataan penggunaan AI sesuai kebijakan jurnal (AI tidak dicantumkan sebagai penulis)
 - [ ] Jika ***double-blind review***: hapus nama penulis, afiliasi, email, ORCID, ucapan terima kasih yang mengidentifikasi, tautan repositori bernamapribadi, dan metadata file (`Author` di properti `.docx`/PDF)
 
-### Gaya Bahasa
+### Gaya Bahasa & Kealamian (Anti-AI)
 - [ ] EYD V / KBBI (ID) atau tata bahasa & konsistensi US/UK (EN) sudah dicek
+- [ ] Lolos audit `scripts/style_naturalness_check.py` (tidak ada klise AI, variasi panjang kalimat alami, em-dash minim, transisi tidak menumpuk)
 - [ ] Istilah teknis dan desimal (koma ID vs titik EN) konsisten di seluruh naskah

@@ -5,6 +5,18 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) dan
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-31
+
+### Ditambahkan
+- **Rujukan empiris baru `skills/jurnal-ilmiah/references/pola-korpus-scopus-sinta.md`:** hasil analisis stilometri kuantitatif atas **2.820 abstrak unik (OpenAlex)** dan **350 artikel *full-text* IMRaD** (NCBI PMC JATS XML untuk Scopus Q1–Q3 & PDF OJS untuk SINTA 1–2; total **2.357.078 kata**).
+- **Script baru `skills/jurnal-ilmiah/scripts/style_naturalness_check.py` (zero-dependency):** mengaudit variasi panjang kalimat (*burstiness* / CV), klise AI ID & EN, kepadatan em-dash (`—`), ekor partisipial, penumpukan transisi aditif, pembuka paragraf repetitif, dan proporsi *bullet* di prosa.
+- **Unit tests baru `tests/test_style_naturalness_check.py`** dan smoke test `style_naturalness_check.py` di `.github/workflows/ci.yml`.
+
+### Diubah
+- **Overhaul gaya bahasa anti-AI** pada `SKILL.md`, `references/gaya-bahasa-id.md`, `references/academic-english.md`, `references/phrasebank.md`, `references/checklist-submit.md`, dan `examples/abstrak-sebelum-sesudah.md` agar menyesuaikan ritme, *voice*, dan diksi alami Scopus Q1–Q3 & SINTA 1–2.
+- **Integrasi Gate 5** `scripts/pre_submit_gate.py` untuk melaporkan catatan kealamian gaya (`WARN`, tetap menjaga kompatibilitas *fail-fast* pada gerbang `FATAL`).
+- Menaikkan versi `.claude-plugin/plugin.json` ke `2.1.0`.
+
 ## [2.0.0] - 2026-12-28
 
 ### Breaking Changes
@@ -42,6 +54,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) dan
 - Template response to reviewers, checklist sebelum submit, konversi skripsi → artikel.
 - Manifest plugin Claude Code (`.claude-plugin/`).
 
-[Unreleased]: https://github.com/nazaa-arch/jurnal-ilmiah-skill/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/nazaa-arch/jurnal-ilmiah-skill/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/nazaa-arch/jurnal-ilmiah-skill/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/nazaa-arch/jurnal-ilmiah-skill/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/nazaa-arch/jurnal-ilmiah-skill/releases/tag/v1.0.0

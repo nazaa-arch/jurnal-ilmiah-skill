@@ -28,6 +28,7 @@ class TestSkillStructure(unittest.TestCase):
 
     def test_all_routed_files_exist(self) -> None:
         expected_refs = [
+            "pola-korpus-scopus-sinta.md",
             "gaya-bahasa-id.md",
             "academic-english.md",
             "phrasebank.md",
@@ -49,6 +50,7 @@ class TestSkillStructure(unittest.TestCase):
             "check_doi.py",
             "check_reference_consistency.py",
             "predatory_check.py",
+            "style_naturalness_check.py",
             "word_count.py",
             "pre_submit_gate.py",
         ]
@@ -64,11 +66,11 @@ class TestSkillStructure(unittest.TestCase):
                 "Missing example: " + fname,
             )
 
-    def test_plugin_manifests_valid_and_v200(self) -> None:
+    def test_plugin_manifests_valid_and_v210(self) -> None:
         with open(os.path.join(REPO_ROOT, ".claude-plugin", "plugin.json"), encoding="utf-8") as fh:
             plugin = json.load(fh)
         self.assertEqual(plugin["name"], "jurnal-ilmiah")
-        self.assertEqual(plugin["version"], "2.0.0")
+        self.assertEqual(plugin["version"], "2.1.0")
 
         with open(os.path.join(REPO_ROOT, ".claude-plugin", "marketplace.json"), encoding="utf-8") as fh:
             mkt = json.load(fh)

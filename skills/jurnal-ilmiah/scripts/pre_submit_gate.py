@@ -32,6 +32,7 @@ if _SCRIPT_DIR not in sys.path:
 from _text_io import read_document_text, read_docx_core_author  # noqa: E402
 from check_doi import extract_dois_with_context, verify_dois  # noqa: E402
 from check_reference_consistency import check_consistency  # noqa: E402
+from style_naturalness_check import analyze_style_naturalness  # noqa: E402
 from word_count import analyze_word_counts  # noqa: E402
 
 _PLACEHOLDER_RE = re.compile(
@@ -257,6 +258,15 @@ def _gate_style_and_words(
     en_hits = sorted(set(m.group(0) for m in _EN_OVERCLAIM_RE.finditer(text)))
     if en_hits:
         details.append("Indikasi kesalahan/overclaim EN: {}.".format(", ".join(en_hits)))
+
+    style_report = analyze_style_naturalness(text, lang="auto", is_latex=is_latex)
+    if style_report["findings"]:
+        cats = ", ".join(f["category"] for f in style_report["findings"])
+        details.append(
+            "Kealamian gaya (skor {}/100, {}): {}. Jalankan scripts/style_naturalness_check.py untuk rincian.".format(
+                style_report["naturalness_score"], style_report["lang"], cats
+            )
+        )
 
     if fatals:
         return {"gate": 5, "name": "Batas kata & gaya bahasa", "status": "FATAL", "details": details}

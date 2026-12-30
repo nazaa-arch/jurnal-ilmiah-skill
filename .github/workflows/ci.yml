@@ -34,5 +34,6 @@ jobs:
         run: |
           python skills/jurnal-ilmiah/scripts/check_reference_consistency.py skills/jurnal-ilmiah/examples/sampel-naskah-uji.md --style auto
           python skills/jurnal-ilmiah/scripts/word_count.py skills/jurnal-ilmiah/examples/sampel-naskah-uji.md
+          python skills/jurnal-ilmiah/scripts/style_naturalness_check.py skills/jurnal-ilmiah/examples/sampel-naskah-uji.md
           python skills/jurnal-ilmiah/scripts/pre_submit_gate.py skills/jurnal-ilmiah/examples/sampel-naskah-uji.md --scope-keywords "cnn,citra,medis" --require-bilingual --blind-review --offline
           python skills/jurnal-ilmiah/scripts/predatory_check.py --name "Test Journal" --issn 0028-0836 --apc-usd 0 --review-days 45

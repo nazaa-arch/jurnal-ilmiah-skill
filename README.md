@@ -4,6 +4,12 @@ Skill **lintas-agent** (*Agent Skills* standar generik) untuk menulis, merevisi,
 
 *A portable, modular, and verification-backed Agent Skill for writing, revising, and checking scientific journal articles in Indonesian and English.*
 
+## Apa yang Baru di `v2.1.0`
+
+- **Kalibrasi empiris korpus nyata (2.820 abstrak + 350 *full-text* IMRaD, 2,36 juta kata):** analisis kuantitatif atas jurnal **Scopus Q1 (580/95)**, **Q2 (580/85)**, **Q3 (540/40)**, **SINTA 1 (500/55)**, dan **SINTA 2 (620/75)** menghasilkan rujukan baru `references/pola-korpus-scopus-sinta.md`.
+- **Gaya bahasa alami anti-AI:** pembaruan menyeluruh pada `gaya-bahasa-id.md`, `academic-english.md`, `phrasebank.md`, `SKILL.md`, dan contoh abstrak untuk mengganti pola kaku/klise LLM (*delve, tapestry, krusial, di era digital*, em-dash berlebih, ekor partisipial, rantai transisi mekanis, *bullet list* di prosa) dengan variasi panjang kalimat (*burstiness* CV ≥ 0,40–0,55) dan *voice* sesuai peringkat jurnal.
+- **Script baru `style_naturalness_check.py` (zero-dependency):** mengaudit skor kealamian (0–100), *burstiness*, kepadatan klise AI ID/EN, em-dash, ekor partisipial, klaster transisi aditif, pembuka paragraf berulang, serta proporsi *bullet*; terintegrasi ke **Gate 5** pada `pre_submit_gate.py`.
+
 ## Apa yang Baru di `v2.0.0`
 
 - **Portabel lintas-agent:** frontmatter YAML `SKILL.md` kini strictly generik (`name` & `description` saja), sehingga jalan di Claude Code, Claude.ai/Desktop, Codex, Cursor, Gemini CLI, GitHub Copilot, dan OpenCode.
@@ -28,7 +34,8 @@ jurnal-ilmiah-skill/
 ├── skills/
 │   └── jurnal-ilmiah/
 │       ├── SKILL.md                   # Induk ringkas (frontmatter generik)
-│       ├── references/                # 9 panduan modular (dimuat sesuai kebutuhan)
+│       ├── references/                # 10 panduan modular (dimuat sesuai kebutuhan)
+│       │   ├── pola-korpus-scopus-sinta.md
 │       │   ├── gaya-bahasa-id.md
 │       │   ├── academic-english.md
 │       │   ├── phrasebank.md
@@ -38,11 +45,12 @@ jurnal-ilmiah-skill/
 │       │   ├── skripsi-ke-artikel.md
 │       │   ├── checklist-submit.md
 │       │   └── deklarasi-etika-ai.md
-│       ├── scripts/                   # 6 script Python 3.7+ zero-dependency
+│       ├── scripts/                   # 7 script Python 3.7+ zero-dependency
 │       │   ├── _text_io.py
 │       │   ├── check_doi.py
 │       │   ├── check_reference_consistency.py
 │       │   ├── predatory_check.py
+│       │   ├── style_naturalness_check.py
 │       │   ├── word_count.py
 │       │   └── pre_submit_gate.py
 │       └── examples/
@@ -96,6 +104,9 @@ python skills/jurnal-ilmiah/scripts/predatory_check.py \
 
 # 4. Hitung kata per bagian IMRaD vs batas jurnal
 python skills/jurnal-ilmiah/scripts/word_count.py naskah.md --min-words 3000 --max-words 6000
+
+# 5. Audit kealamian gaya bahasa & deteksi pola AI (Scopus Q1–Q3 / SINTA 1–2)
+python skills/jurnal-ilmiah/scripts/style_naturalness_check.py naskah.md --lang auto --tier scopus-q1
 ```
 
 > **Catatan akses internet:** `check_doi.py` (dan opsi `--online` pada `predatory_check.py`) memerlukan koneksi ke Crossref / DOAJ API. Tanpa internet, gunakan `--offline` (hanya validasi sintaks DOI) — script tetap berjalan tanpa *crash* dan menampilkan peringatan yang jelas.

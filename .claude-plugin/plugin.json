@@ -1,7 +1,7 @@
 {
   "name": "jurnal-ilmiah",
-  "version": "2.0.0",
-  "description": "Skill portabel & modular penulisan jurnal ilmiah ID & EN (IMRaD, EYD V, academic English, APA 7/IEEE/Harvard/Vancouver, SINTA/Scopus, response to reviewers, deklarasi etika & AI) dengan script verifikasi DOI/sitasi/predator zero-dependency dan gate fail-fast periksa-submit.",
+  "version": "2.1.0",
+  "description": "Skill portabel & modular penulisan jurnal ilmiah ID & EN terkalibrasi korpus Scopus Q1–Q3 & SINTA 1–2 (2.820 abstrak + 350 full-text IMRaD), gaya alami anti-AI, script verifikasi zero-dependency, dan gate fail-fast periksa-submit.",
   "author": { "name": "nazaa-arch" },
   "license": "MIT",
   "keywords": [
